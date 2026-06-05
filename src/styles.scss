@@ -1,0 +1,245 @@
+/* ========================================
+   Microsoft Teams Clone — Global Styles
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Primary palette */
+  --teams-primary: #6264A7;
+  --teams-primary-hover: #7B7DC8;
+  --teams-primary-dark: #4F4F89;
+  --teams-accent: #6264A7;
+
+  /* Dark theme (default) */
+  --teams-bg: #1B1A1F;
+  --teams-surface: #292828;
+  --teams-surface-hover: #3B3A3F;
+  --teams-surface-active: #464547;
+  --teams-sidebar-bg: #201F23;
+  --teams-rail-bg: #201F23;
+  --teams-header-bg: #292828;
+  --teams-compose-bg: #323131;
+  --teams-input-bg: #3B3A3F;
+  --teams-card-bg: #323131;
+
+  /* Text */
+  --teams-text-primary: #FFFFFF;
+  --teams-text-secondary: #ADADAD;
+  --teams-text-tertiary: #8A8886;
+  --teams-text-disabled: #605E5C;
+  --teams-text-link: #9EA2FF;
+
+  /* Borders */
+  --teams-border: #3B3A3F;
+  --teams-border-hover: #605E5C;
+  --teams-divider: #2D2C2C;
+
+  /* Status colors */
+  --teams-online: #92C353;
+  --teams-away: #FFAA44;
+  --teams-busy: #C4314B;
+  --teams-dnd: #C4314B;
+  --teams-offline: #8A8886;
+
+  /* Notifications */
+  --teams-badge: #C4314B;
+  --teams-mention: #6264A7;
+  --teams-unread: #6264A7;
+
+  /* Message bubbles */
+  --teams-bubble-self: #3D3C6E;
+  --teams-bubble-other: #323131;
+
+  /* Shadows */
+  --teams-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.28);
+  --teams-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.36);
+  --teams-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.44);
+
+  /* Radius */
+  --teams-radius-sm: 4px;
+  --teams-radius-md: 8px;
+  --teams-radius-lg: 12px;
+  --teams-radius-xl: 16px;
+  --teams-radius-full: 50%;
+
+  /* Transitions */
+  --teams-transition-fast: 120ms ease;
+  --teams-transition-normal: 200ms ease;
+  --teams-transition-slow: 300ms ease;
+
+  /* Spacing */
+  --teams-rail-width: 68px;
+  --teams-sidebar-width: 320px;
+
+  /* Font */
+  --teams-font: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================
+   Reset & Base
+   ======================================== */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--teams-font);
+  font-size: 14px;
+  line-height: 1.4286;
+  color: var(--teams-text-primary);
+  background: var(--teams-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--teams-text-link);
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: var(--teams-font);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: inherit;
+}
+
+input, textarea {
+  font-family: var(--teams-font);
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--teams-border);
+  border-radius: 3px;
+  &:hover {
+    background: var(--teams-border-hover);
+  }
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--teams-border) transparent;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-12px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(12px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(98, 100, 167, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(98, 100, 167, 0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Badge pulse */
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ========================================
+   Material Icon Overrides
+   ======================================== */
+
+.material-icons {
+  font-size: 20px;
+  vertical-align: middle;
+}
